@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapeamento de Risco Conjugal - Leitura Estruturada</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            obsidian: '#0B1120',
+            slatecard: '#111827',
+            slateborder: '#1E293B',
+            gold: '#D9A05B',
+            goldlight: '#F3D2A2',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0B1120;
+      color: #F1F5F9;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Cabeçalho Principal -->
+  <header class="border-b border-slate-800/80 bg-slate-950/50">
+    <div class="max-w-4xl mx-auto px-4 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold mb-1">
+          Mapeamento Estruturado • Dinâmica Conjugal
+        </p>
+        <h1 class="font-serif text-2xl sm:text-3xl text-white font-semibold tracking-tight">
+          Mapeamento de Risco Conjugal
+        </h1>
+      </div>
+      <div class="text-xs text-slate-400 sm:text-right">
+        <div>20 perguntas objetivas • ~4 minutos</div>
+        <div class="text-slate-500">Inspirado em conceitos de Gottman, Booth e Cascata Conjugal</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8">
+
+    <!-- ETAPA 1: BOAS-VINDAS -->
+    <section id="view-intro" class="fade-in space-y-6">
+      <div class="bg-slatecard border border-slateborder rounded-2xl p-6 sm:p-8 shadow-xl">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-300 border border-amber-500/20 mb-4">
+          Clareza antes de decidir
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl text-white mb-4 leading-snug">
+          Descubra em qual estágio real está o seu casamento — e o que exige atenção imediata.
+        </h2>
+        <p class="text-slate-300 leading-relaxed mb-4">
+          Quando a tensão cresce, o silêncio vira rotina ou a palavra divórcio começa a rondar os pensamentos, é comum ficar dividida entre tentar insistir do mesmo jeito ou tomar decisões no calor da exaustão.
+        </p>
+        <p class="text-slate-300 leading-relaxed mb-6">
+          Este mapeamento autoaplicável avalia <strong class="text-white">4 pilares críticos</strong> da relação para mostrar o nível atual de desgaste, qual pilar está puxando a crise para baixo e qual postura prática faz sentido agora.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="font-semibold text-amber-300">1. Toxidade nos Conflitos</div>
+            <div class="text-slate-400 text-xs mt-0.5">Crítica, desprezo, defesa, desligamento e reparo.</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="font-semibold text-amber-300">2. Desconexão e Vidas Paralelas</div>
+            <div class="text-slate-400 text-xs mt-0.5">Proximidade emocional, admiração, parceria e intimidade.</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="font-semibold text-amber-300">3. Esgotamento Emocional</div>
+            <div class="text-slate-400 text-xs mt-0.5">Sobrecarga individual, solidão acompanhada e fadiga.</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="font-semibold text-amber-300">4. Cascata do Divórcio</div>
+            <div class="text-slate-400 text-xs mt-0.5">Frequência de pensamentos, conversas e passos de ruptura.</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-slate-800">
+          <span class="text-xs text-slate-400">
+            Escala de resposta: <strong class="text-slate-200">0</strong> (Nunca/Raramente) a <strong class="text-slate-200">3</strong> (Quase sempre/Sempre).
+          </span>
+          <button type="button" onclick="startQuestions()" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-amber-500/15 cursor-pointer">
+            Iniciar Mapeamento
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETAPA 2: QUESTIONÁRIO POR PILAR -->
+    <section id="view-questions" class="hidden fade-in space-y-6">
+      <div class="bg-slatecard border border-slateborder rounded-2xl p-6 sm:p-8 shadow-xl">
+        <div class="mb-6">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span id="pillar-counter" class="font-semibold text-amber-400 uppercase tracking-wider">Pilar 1 de 4</span>
+            <span id="progress-percent">0% concluído</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="mb-6 pb-4 border-b border-slate-800">
+          <h2 id="pillar-title" class="font-serif text-2xl text-white font-semibold"></h2>
+          <p id="pillar-desc" class="text-sm text-slate-400 mt-1"></p>
+        </div>
+
+        <div id="questions-container" class="space-y-6"></div>
+
+        <p id="validation-msg" class="hidden mt-5 text-sm text-rose-400 bg-rose-950/50 border border-rose-800/60 rounded-xl px-4 py-3">
+          Responda todas as perguntas deste pilar antes de avançar.
+        </p>
+
+        <div class="mt-8 pt-5 border-t border-slate-800 flex items-center justify-between gap-4">
+          <button type="button" id="btn-prev" onclick="prevPillar()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition cursor-pointer">
+            Voltar
+          </button>
+          <button type="button" id="btn-next" onclick="nextPillar()" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-semibold transition cursor-pointer">
+            Próximo Pilar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETAPA 3: CAPTURA PARA LIBERAR DOSSIÊ -->
+    <section id="view-capture" class="hidden fade-in">
+      <div class="bg-slatecard border border-slateborder rounded-2xl p-6 sm:p-8 shadow-xl max-w-2xl mx-auto">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 mb-3">
+          Análise concluída • 20/20 respostas registradas
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl text-white mb-2">
+          Seu mapeamento está pronto para ser exibido.
+        </h2>
+        <p class="text-sm text-slate-300 leading-relaxed mb-6">
+          Informe seu nome, e-mail e WhatsApp para liberar o dossiê completo na tela, identificar o pilar mais crítico e receber orientações práticas de reflexão para o seu momento atual.
+        </p>
+
+        <form id="lead-form" onsubmit="handleLeadSubmit(event)" class="space-y-4">
+          <div>
+            <label for="lead-name" class="block text-xs font-medium text-slate-300 mb-1.5">Seu nome *</label>
+            <input type="text" id="lead-name" required placeholder="Ex.: Mariana" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="lead-email" class="block text-xs font-medium text-slate-300 mb-1.5">Seu melhor e-mail *</label>
+              <input type="email" id="lead-email" required placeholder="mariana@exemplo.com" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label for="lead-whatsapp" class="block text-xs font-medium text-slate-300 mb-1.5">WhatsApp (com DDI/DDD) *</label>
+              <input type="tel" id="lead-whatsapp" required placeholder="Ex.: +55 (31) 99999-9999" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <label class="flex items-start gap-3 pt-2 cursor-pointer select-none">
+            <input type="checkbox" id="lead-lgpd" required class="mt-1 w-4 h-4 rounded border-slate-600 bg-slate-900 text-amber-500 focus:ring-amber-400" />
+            <span class="text-xs text-slate-400 leading-relaxed">
+              Concordo em enviar minhas respostas para gerar o mapeamento e receber orientações e conteúdos relacionados por e-mail ou WhatsApp, conforme a
+              <button type="button" onclick="openLegalModal('privacy')" class="underline text-slate-300 hover:text-amber-300 cursor-pointer">Política de Privacidade</button>
+              e os
+              <button type="button" onclick="openLegalModal('terms')" class="underline text-slate-300 hover:text-amber-300 cursor-pointer">Termos de Uso</button>.
+            </span>
+          </label>
+
+          <p id="submit-error" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/60 rounded-xl px-4 py-2.5"></p>
+
+          <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <button type="button" onclick="backToLastPillar()" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm transition cursor-pointer">
+              Revisar respostas
+            </button>
+            <button type="submit" id="btn-submit-lead" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-amber-500/15 cursor-pointer">
+              Liberar Meu Dossiê Agora
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ETAPA 4: DOSSIÊ DE RESULTADO -->
+    <section id="view-result" class="hidden fade-in space-y-6">
+      <div id="save-status-banner" class="hidden rounded-xl px-4 py-3 text-xs border"></div>
+
+      <div id="result-header-card" class="bg-slatecard border border-slateborder rounded-2xl p-6 sm:p-8 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <span id="result-badge" class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border"></span>
+          <span id="result-score-text" class="text-sm font-semibold text-slate-300"></span>
+        </div>
+
+        <h2 id="result-title" class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-3"></h2>
+        <p id="result-summary" class="text-slate-300 leading-relaxed"></p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="pillars-breakdown"></div>
+
+      <div class="bg-slate-900/90 border border-amber-500/30 rounded-2xl p-6">
+        <div class="text-xs uppercase tracking-wider text-amber-400 font-semibold mb-1">
+          Gargalo Principal Identificado
+        </div>
+        <h3 id="critical-pillar-title" class="font-serif text-xl text-white font-semibold mb-2"></h3>
+        <p id="critical-pillar-insight" class="text-sm text-slate-300 leading-relaxed"></p>
+      </div>
+
+      <div id="guidance-container" class="space-y-5"></div>
+
+      <div class="bg-gradient-to-br from-slate-900 to-slate-950 border border-amber-500/40 rounded-2xl p-6 sm:p-8 shadow-xl">
+        <div class="max-w-2xl">
+          <span class="inline-block text-xs uppercase tracking-wider text-amber-400 font-semibold mb-2">
+            Próximo Passo Recomendado
+          </span>
+          <h3 id="cta-title" class="font-serif text-2xl text-white font-semibold mb-2"></h3>
+          <p id="cta-description" class="text-sm text-slate-300 leading-relaxed mb-6"></p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a id="whatsapp-cta-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/15">
+              Falar no WhatsApp Agora
+            </a>
+            <button type="button" onclick="resetAssessment()" class="px-4 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition cursor-pointer">
+              Refazer Mapeamento
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-6 px-4 text-center text-xs text-slate-500 space-y-2">
+    <p class="max-w-3xl mx-auto">
+      Ferramenta autoaplicável de mapeamento e orientação reflexiva sobre dinâmica conjugal. Não constitui diagnóstico médico, psicológico ou psiquiátrico, nem aconselhamento jurídico, e não garante resultados de reconciliação ou permanência conjugal.
+    </p>
+    <div class="flex items-center justify-center gap-4 text-slate-400">
+      <button type="button" onclick="openLegalModal('terms')" class="hover:text-amber-300 underline cursor-pointer">Termos de Uso</button>
+      <span>•</span>
+      <button type="button" onclick="openLegalModal('privacy')" class="hover:text-amber-300 underline cursor-pointer">Política de Privacidade</button>
+    </div>
+  </footer>
+
+  <!-- Modal de Termos e Privacidade -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4">
+    <div class="bg-slatecard border border-slateborder rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 id="legal-modal-title" class="font-serif text-xl text-white font-semibold"></h3>
+        <button type="button" onclick="closeLegalModal()" class="text-slate-400 hover:text-white text-sm px-2 py-1 cursor-pointer">Fechar</button>
+      </div>
+      <div id="legal-modal-body" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      GOOGLE_SHEETS_WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbwxzctqg-ZZbur6ffo-wdv_i6mlU2lcFICFeKVdMr_979Ykhu51D_shd7zi05_rf4g3E/exec",
+      WHATSAPP_NUMERO: "5531983906239",
+      ORIGEM_FUNIL: "mapeamento-risco-conjugal-web"
+    };
+
+    const PILLARS = [
+      {
+        id: "conflitos",
+        title: "Pilar 1: Toxidade nos Conflitos",
+        shortName: "Toxidade nos Conflitos",
+        desc: "Avalia como os desentendimentos começam, escalam e terminam no dia a dia.",
+        criticalInsight: "O desgaste está sendo acelerado pela forma como os conflitos são conduzidos — com ataques, frieza defensiva ou falta de reparo após as brigas. Tentar 'conversar mais' sem mudar o formato da conversa costuma gerar mais atrito.",
+        questions: [
+          "As discussões já começam com tom duro, acusações ou cobranças acumuladas?",
+          "Há ironia, sarcasmo, deboche ou sensação de superioridade quando um discorda do outro?",
+          "Quando há conflito, a reação comum é se defender, inverter a culpa ou se fazer de vítima?",
+          "Um de vocês se fecha completamente, fica em silêncio punitivo ou 'desliga' durante a conversa?",
+          "Quando o clima pesa, as tentativas de acalmar ou pedir trégua são rejeitadas ou ignoradas?"
+        ]
+      },
+      {
+        id: "desconexao",
+        title: "Pilar 2: Desconexão e Vidas Paralelas",
+        shortName: "Desconexão Conjugal",
+        desc: "Mede o nível de proximidade emocional, admiração mútua, parceria e intimidade.",
+        criticalInsight: "A relação perdeu sintonia afetiva e parceria real. Muitos casais chegam a este ponto funcionando como sócios de rotina ou 'colegas de casa', sem espaço legítimo para troca e conexão.",
+        questions: [
+          "Vocês passam longos períodos convivendo no mesmo espaço com pouca troca genuína?",
+          "Você sente que a admiração e o respeito pelo outro diminuíram de forma perceptível?",
+          "A intimidade física e o carinho espontâneo esfriaram ou se tornaram raros?",
+          "Na rotina prática (casa, filhos, decisões, contas), você sente falta de parceria real?",
+          "Vocês evitam assuntos importantes por achar que não adianta falar ou que não serão ouvidos?"
+        ]
+      },
+      {
+        id: "esgotamento",
+        title: "Pilar 3: Esgotamento Emocional Individual",
+        shortName: "Esgotamento Emocional",
+        desc: "Foca no nível de fadiga, sobrecarga emocional e solidão vivida por quem responde.",
+        criticalInsight: "O seu nível de exaustão emocional já está alto. Tomar decisões definitivas ou tentar carregar tudo sozinha no pico da fadiga distorce a clareza e drena sua energia.",
+        questions: [
+          "Você se sente emocionalmente exausta ou drenada ao lidar com a situação do casamento?",
+          "Você sente solidão mesmo estando acompanhada ou dentro de casa?",
+          "A tensão da relação tem afetado seu sono, seu foco ou seu bem-estar no dia a dia?",
+          "Você sente que carrega sozinha a maior parte do peso de tentar manter tudo funcionando?",
+          "Você sente que está perdendo a paciência ou a lucidez ao reagir às atitudes do outro?"
+        ]
+      },
+      {
+        id: "cascata",
+        title: "Pilar 4: Cascata do Divórcio",
+        shortName: "Cascata do Divórcio",
+        desc: "Verifica o estágio de avanço da ideia de separação — de pensamentos a movimentos concretos.",
+        criticalInsight: "A ideia de separação já saiu do campo puramente hipotético e ganhou frequência ou passos práticos. Esse é um sinal de alerta alto que exige clareza, limites e decisão consciente.",
+        questions: [
+          "A ideia de se separar ou pedir o divórcio passa pela sua cabeça com frequência?",
+          "Você já imaginou como seria a sua vida, rotina ou finanças morando separada?",
+          "Já houve conversas sérias ou diretas entre vocês sobre separação ou fim do casamento?",
+          "Vocês já vivem na prática separados emocionalmente ou em dinâmicas de distanciamento?",
+          "Você já tomou ou avaliou passos reflexivos (conversar com alguém de confiança ou buscar orientação adequada sobre o seu cenário)?"
+        ]
+      }
+    ];
+
+    const OPTIONS = [
+      { value: 0, label: "0 — Nunca / Quase nunca" },
+      { value: 1, label: "1 — Às vezes" },
+      { value: 2, label: "2 — Frequentemente" },
+      { value: 3, label: "3 — Quase sempre / Sempre" }
+    ];
+
+    let currentPillarIndex = 0;
+    let answers = Array(20).fill(null);
+    let lastReport = null;
+
+    function openLegalModal(type) {
+      const titleEl = document.getElementById("legal-modal-title");
+      const bodyEl = document.getElementById("legal-modal-body");
+
+      if (type === "privacy") {
+        titleEl.textContent = "Política de Privacidade";
+        bodyEl.innerHTML = `
+          <p>As informações fornecidas neste mapeamento (nome, e-mail, WhatsApp, pontuação e respostas) são utilizadas para gerar a leitura estruturada do seu resultado, viabilizar o contato solicitado e organizar o acompanhamento do funil.</p>
+          <p>Os registros podem ser armazenados em planilhas e ferramentas de atendimento vinculadas à operação, sujeitas às normas aplicáveis de proteção de dados (como a LGPD no Brasil e regulamentações locais equivalentes em outros países).</p>
+          <p>Você pode solicitar atualização ou remoção dos seus dados de contato a qualquer momento pelos canais de atendimento informados na página.</p>
+        `;
+      } else {
+        titleEl.textContent = "Termos de Uso";
+        bodyEl.innerHTML = `
+          <p>Este mapeamento oferece uma leitura estruturada e reflexiva sobre dinâmica conjugal, inspirado em conceitos conhecidos da literatura sobre relacionamentos e processos de separação.</p>
+          <p>O conteúdo tem caráter educativo e informativo. Não substitui atendimento clínico, psicológico, psiquiátrico ou jurídico, nem assegura a reconciliação ou manutenção do casamento, uma vez que a dinâmica relacional envolve fatores múltiplos e decisões individuais.</p>
+          <p>Em situações de risco físico, ameaça ou violência, a segurança imediata deve ser priorizada acima de qualquer conversa ou orientação deste material.</p>
+        `;
+      }
+
+      document.getElementById("legal-modal").classList.remove("hidden");
+    }
+
+    function closeLegalModal() {
+      document.getElementById("legal-modal").classList.add("hidden");
+    }
+
+    function startQuestions() {
+      currentPillarIndex = 0;
+      showView("view-questions");
+      renderPillar();
+    }
+
+    function showView(viewId) {
+      ["view-intro", "view-questions", "view-capture", "view-result"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPillar() {
+      const pillar = PILLARS[currentPillarIndex];
+      const baseIndex = currentPillarIndex * 5;
+      const answeredCount = answers.filter(v => v !== null).length;
+      const percent = Math.round((answeredCount / 20) * 100);
+
+      document.getElementById("pillar-counter").textContent = `Pilar ${currentPillarIndex + 1} de ${PILLARS.length}`;
+      document.getElementById("progress-percent").textContent = `${percent}% concluído`;
+      document.getElementById("progress-bar").style.width = `${percent}%`;
+      document.getElementById("pillar-title").textContent = pillar.title;
+      document.getElementById("pillar-desc").textContent = pillar.desc;
+      document.getElementById("validation-msg").classList.add("hidden");
+
+      const container = document.getElementById("questions-container");
+      container.innerHTML = "";
+
+      pillar.questions.forEach((qText, idx) => {
+        const globalIdx = baseIndex + idx;
+        const selectedVal = answers[globalIdx];
+
+        const qBlock = document.createElement("div");
+        qBlock.className = "space-y-2.5";
+
+        const qLabel = document.createElement("p");
+        qLabel.className = "text-sm sm:text-base font-medium text-slate-100";
+        qLabel.textContent = `${globalIdx + 1}. ${qText}`;
+        qBlock.appendChild(qLabel);
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+
+        OPTIONS.forEach(opt => {
+          const isSelected = selectedVal === opt.value;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = opt.label;
+          btn.className = isSelected
+            ? "text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-amber-500 text-slate-950 border border-amber-400 transition cursor-pointer"
+            : "text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-800 transition cursor-pointer";
+
+          btn.onclick = () => {
+            answers[globalIdx] = opt.value;
+            renderPillar();
+          };
+          grid.appendChild(btn);
+        });
+
+        qBlock.appendChild(grid);
+        container.appendChild(qBlock);
+      });
+
+      const btnPrev = document.getElementById("btn-prev");
+      btnPrev.disabled = currentPillarIndex === 0;
+      btnPrev.className = currentPillarIndex === 0
+        ? "px-5 py-2.5 rounded-xl bg-slate-900 text-slate-600 border border-slate-800 text-sm font-medium cursor-not-allowed"
+        : "px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition cursor-pointer";
+
+      const btnNext = document.getElementById("btn-next");
+      btnNext.textContent = currentPillarIndex === PILLARS.length - 1
+        ? "Concluir e Ver Leitura"
+        : "Próximo Pilar";
+    }
+
+    function prevPillar() {
+      if (currentPillarIndex > 0) {
+        currentPillarIndex--;
+        renderPillar();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function nextPillar() {
+      const baseIndex = currentPillarIndex * 5;
+      const allAnsweredInPillar = answers.slice(baseIndex, baseIndex + 5).every(v => v !== null);
+
+      if (!allAnsweredInPillar) {
+        document.getElementById("validation-msg").classList.remove("hidden");
+        return;
+      }
+
+      if (currentPillarIndex < PILLARS.length - 1) {
+        currentPillarIndex++;
+        renderPillar();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showView("view-capture");
+      }
+    }
+
+    function backToLastPillar() {
+      currentPillarIndex = PILLARS.length - 1;
+      showView("view-questions");
+      renderPillar();
+    }
+
+    function computeDiagnosis() {
+      const pillarScores = PILLARS.map((pillar, pIdx) => {
+        const slice = answers.slice(pIdx * 5, pIdx * 5 + 5);
+        const score = slice.reduce((acc, val) => acc + (val || 0), 0);
+        return {
+          ...pillar,
+          score,
+          maxScore: 15
+        };
+      });
+
+      const totalScore = pillarScores.reduce((acc, p) => acc + p.score, 0);
+
+      let criticalPillar = pillarScores[0];
+      pillarScores.forEach(p => {
+        if (p.score > criticalPillar.score) {
+          criticalPillar = p;
+        }
+      });
+
+      const cascataScore = pillarScores[3].score;
+      const desconexaoScore = pillarScores[1].score;
+      const conflitosScore = pillarScores[0].score;
+
+      let zoneKey = "alerta";
+      let badgeText = "Zona de Alerta • Risco Baixo";
+      let badgeClass = "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+      let title = "Desgaste pontual com boa margem de ajuste";
+      let summary = "Os sinais de alerta ainda são baixos ou localizados. A relação apresenta pontos de atenção que merecem ajuste de comunicação e rotina antes que virem um padrão crônico.";
+      let isCritical = false;
+
+      if (totalScore >= 18 && totalScore <= 38) {
+        zoneKey = "moderado";
+        badgeText = "Zona de Crise Silenciosa • Risco Moderado";
+        badgeClass = "bg-amber-500/15 text-amber-300 border-amber-500/30";
+        title = "Desgaste acumulado e risco de acomodação ou ruptura gradual";
+        summary = "Há sinais claros de perda de sintonia, desgaste ou atrito recorrente. O cenário ainda não atingiu o estágio extremo, mas manter a rotina atual tende a aprofundar o afastamento nos próximos meses.";
+      } else if (totalScore > 38) {
+        isCritical = true;
+        const isDistancingDominant = (cascataScore + desconexaoScore) >= (conflitosScore + 4);
+
+        if (isDistancingDominant) {
+          zoneKey = "critico_ruptura";
+          badgeText = "Zona Crítica • Distanciamento Avançado / Ruptura Iminente";
+          badgeClass = "bg-rose-500/15 text-rose-300 border-rose-500/30";
+          title = "Cenário crítico: afastamento profundo e sinais avançados de ruptura";
+          summary = "Os indicadores de desgaste, desligamento afetivo e avanço na cascata do divórcio superam amplamente os pontos de sustentação da relação neste momento.";
+        } else {
+          zoneKey = "critico_sobrecarga";
+          badgeText = "Zona Crítica • Sobrecarga e Conflito Ativo";
+          badgeClass = "bg-orange-500/15 text-orange-300 border-orange-500/30";
+          title = "Cenário crítico: alta sobrecarga emocional e conflitos de alto desgaste";
+          summary = "A relação opera sob forte pressão, atritos recorrentes e desgaste emocional elevado. O cenário exige contenção imediata para evitar que a crise escale ainda mais.";
+        }
+      }
+
+      return {
+        totalScore,
+        maxTotal: 60,
+        pillarScores,
+        criticalPillar,
+        zoneKey,
+        badgeText,
+        badgeClass,
+        title,
+        summary,
+        isCritical
+      };
+    }
+
+    function renderResult(leadName, report) {
+      lastReport = { ...report, leadName };
+
+      document.getElementById("result-badge").textContent = report.badgeText;
+      document.getElementById("result-badge").className = `px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border ${report.badgeClass}`;
+      document.getElementById("result-score-text").textContent = `Pontuação: ${report.totalScore} / ${report.maxTotal}`;
+      document.getElementById("result-title").textContent = `${leadName}, ${report.title.charAt(0).toLowerCase() + report.title.slice(1)}`;
+      document.getElementById("result-summary").textContent = report.summary;
+
+      const breakdownEl = document.getElementById("pillars-breakdown");
+      breakdownEl.innerHTML = "";
+      report.pillarScores.forEach(p => {
+        const pct = Math.round((p.score / p.maxScore) * 100);
+        const isTop = p.id === report.criticalPillar.id;
+        const card = document.createElement("div");
+        card.className = isTop
+          ? "bg-slate-900 border border-amber-500/50 rounded-xl p-4"
+          : "bg-slatecard border border-slateborder rounded-xl p-4";
+        card.innerHTML = `
+          <div class="text-xs text-slate-400 mb-1">${p.shortName}</div>
+          <div class="text-xl font-bold text-white">${p.score} <span class="text-xs font-normal text-slate-500">/ ${p.maxScore}</span></div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2.5 overflow-hidden">
+            <div class="h-full ${pct >= 67 ? "bg-rose-400" : pct >= 40 ? "bg-amber-400" : "bg-emerald-400"}" style="width: ${pct}%;"></div>
+          </div>
+        `;
+        breakdownEl.appendChild(card);
+      });
+
+      document.getElementById("critical-pillar-title").textContent =
+        `${report.criticalPillar.shortName} (${report.criticalPillar.score} de ${report.criticalPillar.maxScore} pontos)`;
+      document.getElementById("critical-pillar-insight").textContent = report.criticalPillar.criticalInsight;
+
+      const guidanceEl = document.getElementById("guidance-container");
+      if (report.isCritical) {
+        const subcontextLine = report.zoneKey === "critico_ruptura"
+          ? "Há sinais fortes de distanciamento emocional, vidas paralelas ou avanço da ideia de separação. Nesse estágio, lucidez e limites valem mais do que promessas soltas."
+          : "Há forte sobrecarga emocional e dinâmica de conflito/desgaste. O foco imediato precisa ser estancar a escalada e evitar decisões tomadas no pico da exaustão.";
+
+        guidanceEl.innerHTML = `
+          <div class="bg-slatecard border border-rose-500/30 rounded-2xl p-6">
+            <h3 class="font-serif text-xl text-white font-semibold mb-2">1. Leitura de Cenário (Sem Maquiagem)</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-2">
+              O seu resultado mostra que os sinais de desgaste e ruptura superam amplamente os pontos de sustentação da relação neste momento. Tentar resolver um quadro desse tamanho apenas no improviso, na base da conversa solta ou da cobrança diária costuma gerar mais desgaste do que resultado.
+            </p>
+            <p class="text-sm text-rose-200/90 leading-relaxed">${subcontextLine}</p>
+          </div>
+
+          <div class="bg-slatecard border border-slateborder rounded-2xl p-6">
+            <h3 class="font-serif text-xl text-white font-semibold mb-3">2. Regra de Contenção Imediata (O que Parar de Fazer)</h3>
+            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
+              <li><strong class="text-white">Pare de tentar resolver problemas profundos no auge da tensão:</strong> discussões longas quando há exaustão ou reatividade raramente produzem acordo; quase sempre produzem novas feridas.</li>
+              <li><strong class="text-white">Corte escaladas destrutivas:</strong> evite provocações, sarcasmo, ataques ao caráter ou ultimatos feitos apenas para testar reação. Se a conversa perder o respeito, encerre com firmeza e retome em outro momento.</li>
+              <li><strong class="text-white">Não tome decisões irreversíveis no pico da exaustão:</strong> decisões sobre ficar, sair ou romper exigem clareza — não reação de sobrecarga.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatecard border border-slateborder rounded-2xl p-6">
+            <h3 class="font-serif text-xl text-white font-semibold mb-3">3. Limites e Postura Prática</h3>
+            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
+              <li><strong class="text-white">Observe fatos, não apenas promessas:</strong> em cenários críticos, o que pesa é a consistência de atitude ao longo do tempo, não discursos isolados.</li>
+              <li><strong class="text-white">Proteja sua estabilidade:</strong> assumir ainda mais sobrecarga sozinha acelera o seu esgotamento. Postura firme é clareza sobre o que você sustenta e o que não sustenta mais.</li>
+              <li><strong class="text-white">Diferencie lutar com critério de sustentar o insustentável:</strong> avalie com lucidez o que ainda existe de abertura real para mudança e quais são os seus limites inegociáveis.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slatecard border border-amber-500/30 rounded-2xl p-6">
+            <h3 class="font-serif text-xl text-white font-semibold mb-2">4. Próximo Passo Estratégico</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Quando o nível de alerta chega a este ponto, o mais importante não é "forçar a barra" sozinha, e sim ter clareza objetiva sobre o cenário, definir limites claros e agir com método para proteger você e a sua família.
+            </p>
+          </div>
+
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl px-5 py-3.5">
+            <p class="text-xs text-slate-400 leading-relaxed">
+              <strong class="text-slate-300">Nota de segurança:</strong> se houver risco de agressão, ameaça ou perigo físico para você ou seus filhos, a segurança imediata vem sempre antes de qualquer conversa. Busque apoio de confiança, ligue <strong class="text-slate-200">180</strong> ou acione <strong class="text-slate-200">190</strong> em emergência (no Brasil; se estiver fora do país, acione os serviços de emergência e redes de apoio locais).
+            </p>
+          </div>
+        `;
+      } else {
+        guidanceEl.innerHTML = `
+          <div class="bg-slatecard border border-slateborder rounded-2xl p-6">
+            <h3 class="font-serif text-xl text-white font-semibold mb-3">Orientações Práticas de Estabilização</h3>
+            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
+              <li><strong class="text-white">Ajuste o início das conversas difíceis:</strong> em vez de abrir o assunto já cobrando ou acusando, comece descrevendo o fato e o impacto que ele teve em você.</li>
+              <li><strong class="text-white">Crie pausas antes da escalada:</strong> se a tensão subir além da conta, combine uma pausa breve com horário definido para retomar — evitar a briga não é resolver o problema.</li>
+              <li><strong class="text-white">Recupere micro-momentos de conexão:</strong> pequenos gestos consistentes de atenção e parceria no dia a dia costumam ter mais efeito do que conversas longas e pesadas.</li>
+            </ul>
+          </div>
+        `;
+      }
+
+      const ctaTitleEl = document.getElementById("cta-title");
+      const ctaDescEl = document.getElementById("cta-description");
+      const waLinkEl = document.getElementById("whatsapp-cta-link");
+
+      if (report.isCritical) {
+        ctaTitleEl.textContent = "Não enfrente um cenário crítico no improviso";
+        ctaDescEl.textContent = "Se você quer avaliar com clareza o que está acontecendo no seu casamento, definir limites firmes e saber qual o próximo passo mais prudente para você, fale diretamente no WhatsApp.";
+      } else {
+        ctaTitleEl.textContent = "Quer um direcionamento claro para destravar esse cenário?";
+        ctaDescEl.textContent = "Se quiser aprofundar a leitura do seu caso e definir um plano prático para o seu momento atual, chame no WhatsApp.";
+      }
+
+      const rawPhone = (CONFIG.WHATSAPP_NUMERO || "").replace(/\D/g, "");
+      const cleanPhone = rawPhone && !rawPhone.includes("COLE_AQUI") ? rawPhone : "";
+      const waMessage = encodeURIComponent(
+        `Olá! Fiz o Mapeamento de Risco Conjugal. Meu nome é ${leadName}, meu resultado foi "${report.badgeText}" (${report.totalScore}/${report.maxTotal} pts) e o pilar mais crítico foi "${report.criticalPillar.shortName}". Gostaria de falar sobre o próximo passo.`
+      );
+      waLinkEl.href = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${waMessage}`
+        : `https://wa.me/?text=${waMessage}`;
+    }
+
+    async function handleLeadSubmit(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("lead-name").value.trim();
+      const email = document.getElementById("lead-email").value.trim();
+      const whatsapp = document.getElementById("lead-whatsapp").value.trim();
+      const lgpd = document.getElementById("lead-lgpd").checked;
+      const errorEl = document.getElementById("submit-error");
+      const submitBtn = document.getElementById("btn-submit-lead");
+
+      errorEl.classList.add("hidden");
+
+      if (!name || !email || !whatsapp || !lgpd) {
+        errorEl.textContent = "Preencha todos os campos obrigatórios e marque o aceite.";
+        errorEl.classList.remove("hidden");
+        return;
+      }
+
+      const report = computeDiagnosis();
+      renderResult(name, report);
+
+      const payload = {
+        data_hora: new Date().toLocaleString("pt-BR"),
+        nome: name,
+        email: email,
+        whatsapp: whatsapp,
+        pontuacao_total: `${report.totalScore}/${report.maxTotal}`,
+        perfil_resultado: report.badgeText,
+        pilar_mais_critico: `${report.criticalPillar.shortName} (${report.criticalPillar.score}/${report.criticalPillar.maxScore})`,
+        origem: CONFIG.ORIGEM_FUNIL
+      };
+
+      const banner = document.getElementById("save-status-banner");
+      const webhookUrl = (CONFIG.GOOGLE_SHEETS_WEBHOOK_URL || "").trim();
+
+      if (!webhookUrl || webhookUrl.includes("COLE_AQUI")) {
+        banner.className = "rounded-xl px-4 py-3 text-xs border bg-amber-950/50 text-amber-200 border-amber-700/60";
+        banner.textContent = "Modo de teste: dossiê liberado na tela. Preencha CONFIG.GOOGLE_SHEETS_WEBHOOK_URL no código para salvar automaticamente no Google Sheets.";
+        banner.classList.remove("hidden");
+        showView("view-result");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Gerando dossiê...";
+
+      try {
+        await fetch(webhookUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        banner.className = "rounded-xl px-4 py-3 text-xs border bg-emerald-950/50 text-emerald-200 border-emerald-700/60";
+        banner.textContent = "Mapeamento liberado e dados enviados para registro.";
+        banner.classList.remove("hidden");
+      } catch (err) {
+        banner.className = "rounded-xl px-4 py-3 text-xs border bg-amber-950/50 text-amber-200 border-amber-700/60";
+        banner.textContent = "Dossiê liberado na tela. Houve uma falha de conexão ao tentar registrar o envio automático.";
+        banner.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Liberar Meu Dossiê Agora";
+        showView("view-result");
+      }
+    }
+
+    function resetAssessment() {
+      answers = Array(20).fill(null);
+      currentPillarIndex = 0;
+      lastReport = null;
+      document.getElementById("lead-form").reset();
+      document.getElementById("save-status-banner").classList.add("hidden");
+      showView("view-intro");
+    }
+  </script>
+</body>
+</html>
